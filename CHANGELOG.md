@@ -1,3 +1,25 @@
+## v0.2.1 - 2026-10-13
+
+- chore: release v0.1.44
+- trying to fix tesla fullscreen
+- chore: release v0.1.43
+- chore: release v0.1.42
+- chore: release v0.1.41
+- Merge branch 'main' of github.com:8layer8/Mayhem
+- change default port to 8888
+- chore: release v0.1.40
+- chore: release v0.1.39
+- chore: release v0.1.38
+- Merge branch 'main' of github.com:8layer8/Mayhem
+- convert to regular ports not traefik
+- chore: release v0.1.37
+- fix fullscreen tesla
+- chore: release v0.1.36
+- Merge branch 'main' of github.com:8layer8/Mayhem
+- fix full screen album art
+- fix rebuild script
+- chore: release v0.1.35
+
 ## v0.1.44 - 2026-10-06
 
 - trying to fix tesla fullscreen

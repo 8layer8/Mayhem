@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { createContext, useContext, useLayoutEffect, type ReactNode } from "react";
 import { getUiConfig, HERO_ART_PIXELS, type UiConfig } from "../api/config";
 import { effectiveUiScale } from "../util/tv";
+import { syncTeslaViewport } from "../util/teslaViewport";
 
 const DEFAULT_CONFIG: UiConfig = {
   appTitle: "Mayhem",
@@ -24,6 +25,7 @@ export function UiConfigProvider({ children }: { children: ReactNode }) {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.uiScale = uiScale;
+    syncTeslaViewport();
   }, [uiScale]);
 
   return <UiConfigContext.Provider value={config}>{children}</UiConfigContext.Provider>;

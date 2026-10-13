@@ -1163,14 +1163,20 @@ input[type="range"]::-moz-range-thumb {
 }
 .now-playing-screen.full .np-full-bg {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   z-index: 0;
 }
 .now-playing-screen.full .np-full-bg::before {
   content: "";
   position: absolute;
-  inset: -8%;
+  top: -8%;
+  left: -8%;
+  width: 116%;
+  height: 116%;
   background-image: var(--np-full-bg);
   background-size: cover;
   background-position: center;
@@ -1180,7 +1186,10 @@ input[type="range"]::-moz-range-thumb {
 .now-playing-screen.full .np-full-bg::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   background-image: var(--np-full-bg);
   background-size: auto 100%;
   background-position: center;
@@ -1190,7 +1199,10 @@ input[type="range"]::-moz-range-thumb {
 .now-playing-screen.full::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   background: linear-gradient(
@@ -1577,6 +1589,10 @@ html[data-tesla="true"] .app-shell {
 }
 
 html[data-tesla="true"] .now-playing-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: var(--mayhem-app-height, 100svh);
   max-height: var(--mayhem-app-height, 100svh);
 }
@@ -1655,11 +1671,15 @@ html[data-tesla="true"] .now-playing-screen.full .transport.big {
 html[data-tesla="true"] .now-playing-screen.full .transport.big .icon {
   font-size: 2.25rem;
   padding: 0.5rem;
+  min-width: 64px !important;
+  min-height: 64px !important;
 }
 
 html[data-tesla="true"] .now-playing-screen.full .transport.big .icon.play {
   font-size: 3.5rem;
-  width: 90px;
-  height: 90px;
+  width: 90px !important;
+  height: 90px !important;
+  min-width: 90px !important;
+  min-height: 90px !important;
 }
 

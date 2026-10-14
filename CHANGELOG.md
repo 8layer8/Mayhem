@@ -1,3 +1,8 @@
+## v0.1.45 - 2026-10-14
+
+- updates for tesla fullscreen
+- chore: release v0.2.1
+
 ## v0.2.1 - 2026-10-13
 
 - chore: release v0.1.44

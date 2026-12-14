@@ -1,3 +1,7 @@
+## v0.2.13 - 2026-12-14
+
+- add rate limits and update protections, patched and scanned again
+
 ## v0.2.12 - 2026-12-14
 
 - Implemented rate limits, helmet

@@ -3,42 +3,42 @@
   "Trivy": {
     "Version": "0.77.0"
   },
-  "ReportID": "01a2767e-01b1-74d6-a32d-82632c7fc988",
-  "CreatedAt": "2026-12-14T16:38:19.185319-05:00",
-  "ArtifactID": "sha256:3b40671ffbc7d0590e7de9046003693ab94db9feb69ea978bd6305a585929a17",
+  "ReportID": "01a2768a-d94f-74d2-aae8-da6b5d3d6d64",
+  "CreatedAt": "2026-12-14T16:52:20.815317-05:00",
+  "ArtifactID": "sha256:63f08fdf8c970996ec8d8e0de43c8d25ae651f5283327f38bafdc726d46fcd73",
   "ArtifactName": "mindcrime30/mayhem:candidate",
   "ArtifactType": "container_image",
   "Metadata": {
-    "Size": 182171136,
+    "Size": 182174720,
     "OS": {
       "Family": "alpine",
       "Name": "3.25.0"
     },
-    "ImageID": "sha256:599a02eedc60751e4b38df57c2ab1e3520e3c8e6fe033062b39ac8dcc939c224",
+    "ImageID": "sha256:96d6edcfa256c1448ebd207bf36042452de32af912d1271b607405213a765139",
     "DiffIDs": [
       "sha256:f06a042ab2cdded37f93960b6115f8f9353d0fdb3648c09731744a180e847cd7",
       "sha256:203675d3ec1c3acfce8c0140e0bee617137c37d76d6eb82108225b5119bbbf00",
       "sha256:1004bec7893e507dd4dbba4e7e692b20948c37d4cc458029d72b0301a46c5a6a",
       "sha256:11c20121daf374ca5c505921ab93292da2f5c0c16b8e3c063a84bc5c4fd22ce4",
-      "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6",
-      "sha256:cc11269b2bc40e2eb8985f97b3a49a1b4bd70912b810e7240475a50ab5387e16",
-      "sha256:93a957b4d40d3905920199ac36977f0124ad241fd699d447348b83b92b23b1c9",
-      "sha256:a4e2b157537cb829a2186a9312685da6b4f9df1582a6b1b1f98c308b70acb3c9",
-      "sha256:4fe93d4d81e03800378a4d8f3b87603c79c6f1923d0b6074525e3da4de4b6ede",
-      "sha256:5ac9a49593e5a35434a3738c484343d7c68751801ba2393452de6bfda802b6fd",
-      "sha256:bf7f9a1d2bbabc3d8391ecc7e0667b55c9510d81e045559a96509a21f6d25a1c",
-      "sha256:b5102d0231905b75507dd45e4cf09e73b619d66a09483d00567bac4c851520aa"
+      "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa",
+      "sha256:0ed7819fd777c3fbb615c584a83ad4a7eef2327659407860a2e983e5531e01cf",
+      "sha256:6346472fece9c79e5674dc6509c99b3805d04af1d8788ab169200877cc0b4c78",
+      "sha256:993c00b4918b867945260a31d63d86a0977c0bcb793d69b7aff67d00ff701bbf",
+      "sha256:a305dfde13f78aaaa97326f6e385ba9538da8941e1eb0e9b6c922d74e2c9cae6",
+      "sha256:0b14e0be1a4d3aaf096ee7698e41add2dad37fbb93971b1d46ed18c0b80ce12f",
+      "sha256:2280a0e2ea357ad006e151c4d6ab4075c980b92f4ae3846304d9e82b0ee5ed53",
+      "sha256:62975745d62b0e8d93be57e2cc3546996dce099af65c1f478cbba6ad41790f9c"
     ],
     "RepoTags": [
       "mindcrime30/mayhem:candidate"
     ],
     "RepoDigests": [
-      "mindcrime30/mayhem@sha256:599a02eedc60751e4b38df57c2ab1e3520e3c8e6fe033062b39ac8dcc939c224"
+      "mindcrime30/mayhem@sha256:96d6edcfa256c1448ebd207bf36042452de32af912d1271b607405213a765139"
     ],
     "Reference": "mindcrime30/mayhem:candidate",
     "ImageConfig": {
       "architecture": "amd64",
-      "created": "2026-12-14T21:38:17.716609215Z",
+      "created": "2026-12-14T21:52:19.344902632Z",
       "history": [
         {
           "created": "2026-12-04T01:25:37Z",
@@ -91,83 +91,83 @@
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:04Z",
+          "created": "2026-12-14T21:52:05Z",
           "created_by": "RUN /bin/sh -c apk update \u0026\u0026 apk upgrade \u0026\u0026 apk add --no-cache tini  \u0026\u0026 rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx         /usr/local/lib/node_modules/corepack /usr/local/bin/corepack # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:04Z",
+          "created": "2026-12-14T21:52:05Z",
           "created_by": "WORKDIR /app",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "ENV NODE_ENV=production",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "ENV PORT=8080",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "ENV DATA_DIR=/data",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "COPY /app/node_modules ./node_modules # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "COPY /app/package.json ./package.json # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "COPY /app/server/package.json ./server/package.json # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "COPY /app/server/dist ./server/dist # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "COPY /app/client/dist ./client/dist # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "RUN /bin/sh -c mkdir -p /data \u0026\u0026 chown -R node:node /data # buildkit",
           "comment": "buildkit.dockerfile.v0"
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "USER node",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "EXPOSE 8080/tcp",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "ENTRYPOINT [\"/sbin/tini\" \"--\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
         },
         {
-          "created": "2026-12-14T21:38:17Z",
+          "created": "2026-12-14T21:52:19Z",
           "created_by": "CMD [\"node\" \"server/dist/index.js\"]",
           "comment": "buildkit.dockerfile.v0",
           "empty_layer": true
@@ -181,14 +181,14 @@
           "sha256:203675d3ec1c3acfce8c0140e0bee617137c37d76d6eb82108225b5119bbbf00",
           "sha256:1004bec7893e507dd4dbba4e7e692b20948c37d4cc458029d72b0301a46c5a6a",
           "sha256:11c20121daf374ca5c505921ab93292da2f5c0c16b8e3c063a84bc5c4fd22ce4",
-          "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6",
-          "sha256:cc11269b2bc40e2eb8985f97b3a49a1b4bd70912b810e7240475a50ab5387e16",
-          "sha256:93a957b4d40d3905920199ac36977f0124ad241fd699d447348b83b92b23b1c9",
-          "sha256:a4e2b157537cb829a2186a9312685da6b4f9df1582a6b1b1f98c308b70acb3c9",
-          "sha256:4fe93d4d81e03800378a4d8f3b87603c79c6f1923d0b6074525e3da4de4b6ede",
-          "sha256:5ac9a49593e5a35434a3738c484343d7c68751801ba2393452de6bfda802b6fd",
-          "sha256:bf7f9a1d2bbabc3d8391ecc7e0667b55c9510d81e045559a96509a21f6d25a1c",
-          "sha256:b5102d0231905b75507dd45e4cf09e73b619d66a09483d00567bac4c851520aa"
+          "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa",
+          "sha256:0ed7819fd777c3fbb615c584a83ad4a7eef2327659407860a2e983e5531e01cf",
+          "sha256:6346472fece9c79e5674dc6509c99b3805d04af1d8788ab169200877cc0b4c78",
+          "sha256:993c00b4918b867945260a31d63d86a0977c0bcb793d69b7aff67d00ff701bbf",
+          "sha256:a305dfde13f78aaaa97326f6e385ba9538da8941e1eb0e9b6c922d74e2c9cae6",
+          "sha256:0b14e0be1a4d3aaf096ee7698e41add2dad37fbb93971b1d46ed18c0b80ce12f",
+          "sha256:2280a0e2ea357ad006e151c4d6ab4075c980b92f4ae3846304d9e82b0ee5ed53",
+          "sha256:62975745d62b0e8d93be57e2cc3546996dce099af65c1f478cbba6ad41790f9c"
         ]
       },
       "config": {
@@ -239,43 +239,43 @@
       },
       {
         "Size": 3533312,
-        "Digest": "sha256:5f9baabdc868f0b164c951027a5dd345954075414b96f8cf1ce509856fa247b7",
-        "DiffID": "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6"
+        "Digest": "sha256:869482f16660197648c7dd18a064eb80708665a316f083f1974d1965d1d8c460",
+        "DiffID": "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa"
       },
       {
         "Size": 1536,
-        "Digest": "sha256:12385237e3a93551e7cf7ac1f5137a43a0b52ba4a5c2faaa7043e6e789a35b5b",
-        "DiffID": "sha256:cc11269b2bc40e2eb8985f97b3a49a1b4bd70912b810e7240475a50ab5387e16"
+        "Digest": "sha256:8e7b89f8c51acae8e94d51f38b2f010698577bccc9d722a70bbddcc9ed4e1f01",
+        "DiffID": "sha256:0ed7819fd777c3fbb615c584a83ad4a7eef2327659407860a2e983e5531e01cf"
       },
       {
         "Size": 6201856,
-        "Digest": "sha256:08bb4e0cbec52454bd800e0206468b413a15bfe39810b4d068e88b5c39e060b0",
-        "DiffID": "sha256:93a957b4d40d3905920199ac36977f0124ad241fd699d447348b83b92b23b1c9"
+        "Digest": "sha256:a67667dc6cee2640b8f073239ebbb3445b25d1e350f55c91e2ad5fd732fefd3a",
+        "DiffID": "sha256:6346472fece9c79e5674dc6509c99b3805d04af1d8788ab169200877cc0b4c78"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:223c67a7ad301832d418db472102b31f6a499b2d113c5678c8a4f06069d84396",
-        "DiffID": "sha256:a4e2b157537cb829a2186a9312685da6b4f9df1582a6b1b1f98c308b70acb3c9"
+        "Digest": "sha256:d7ab508315fd8ce6dda4ac8c61c3471cfbe230e3941895932a8d179428781e12",
+        "DiffID": "sha256:993c00b4918b867945260a31d63d86a0977c0bcb793d69b7aff67d00ff701bbf"
       },
       {
         "Size": 3584,
-        "Digest": "sha256:6ffe9503637314479a78eae9f474c7db0a4607abfa2931a57e84e2f7d71dfc2d",
-        "DiffID": "sha256:4fe93d4d81e03800378a4d8f3b87603c79c6f1923d0b6074525e3da4de4b6ede"
+        "Digest": "sha256:4f89fb3d8abdc50e80c1cf5242ab2bbe8c07614fd5f86a18400bbfbd3b0cf6a1",
+        "DiffID": "sha256:a305dfde13f78aaaa97326f6e385ba9538da8941e1eb0e9b6c922d74e2c9cae6"
       },
       {
-        "Size": 120320,
-        "Digest": "sha256:4706dec4cafca5d5ef652f7e80488bc89e7daaeaab356fce46b8bd121091e4bf",
-        "DiffID": "sha256:5ac9a49593e5a35434a3738c484343d7c68751801ba2393452de6bfda802b6fd"
+        "Size": 123904,
+        "Digest": "sha256:816fc12a1b4224ef50f537042ca0f04a125d25cb38d8e6cda9ed57222cb18d99",
+        "DiffID": "sha256:0b14e0be1a4d3aaf096ee7698e41add2dad37fbb93971b1d46ed18c0b80ce12f"
       },
       {
         "Size": 1603072,
-        "Digest": "sha256:ca3a9b4e60d5be6c2348231fdb164e6bcbb7a6638e6cbe1434bbe200c7f677ce",
-        "DiffID": "sha256:bf7f9a1d2bbabc3d8391ecc7e0667b55c9510d81e045559a96509a21f6d25a1c"
+        "Digest": "sha256:bce946645914ecdff3850a74c5fd3a36d9cb5b74f5ff95ac09c9a7ae6ac6c9b7",
+        "DiffID": "sha256:2280a0e2ea357ad006e151c4d6ab4075c980b92f4ae3846304d9e82b0ee5ed53"
       },
       {
         "Size": 1536,
-        "Digest": "sha256:da17512eca480a68837fba224208b6b4102fe0e4a2522ccaf1e17841b379fc61",
-        "DiffID": "sha256:b5102d0231905b75507dd45e4cf09e73b619d66a09483d00567bac4c851520aa"
+        "Digest": "sha256:082baeb5e24432336dbfc4d270ac9095209f55ba070b7e4c8dcd96d308bdea93",
+        "DiffID": "sha256:62975745d62b0e8d93be57e2cc3546996dce099af65c1f478cbba6ad41790f9c"
       }
     ]
   },
@@ -509,8 +509,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:5f9baabdc868f0b164c951027a5dd345954075414b96f8cf1ce509856fa247b7",
-            "DiffID": "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6"
+            "Digest": "sha256:869482f16660197648c7dd18a064eb80708665a316f083f1974d1965d1d8c460",
+            "DiffID": "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa"
           },
           "Digest": "sha1:42b63351f45422d62a4e17a38dfc3932c42d0903",
           "Digests": [
@@ -655,8 +655,8 @@
             "zlib@1.4-r0"
           ],
           "Layer": {
-            "Digest": "sha256:5f9baabdc868f0b164c951027a5dd345954075414b96f8cf1ce509856fa247b7",
-            "DiffID": "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6"
+            "Digest": "sha256:869482f16660197648c7dd18a064eb80708665a316f083f1974d1965d1d8c460",
+            "DiffID": "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa"
           },
           "Digest": "sha1:e1abe978c99bc882fcd6a49e66ccafdb6ff85b88",
           "Digests": [
@@ -1018,8 +1018,8 @@
             "musl@1.2.6-r7"
           ],
           "Layer": {
-            "Digest": "sha256:5f9baabdc868f0b164c951027a5dd345954075414b96f8cf1ce509856fa247b7",
-            "DiffID": "sha256:0e2fe6b2ff066bcc60d4df1ffa7d7fb48c0c49e76c15e3e0751a99eeb9ef52e6"
+            "Digest": "sha256:869482f16660197648c7dd18a064eb80708665a316f083f1974d1965d1d8c460",
+            "DiffID": "sha256:fccafe1a2c9e8d65f003a39590a9e83588e7b125c0a54f304cc7920b049fb1fa"
           },
           "Digest": "sha1:23dcaabe7bba45b98d1c0abe3b026b7d3bad5ce4",
           "Digests": [

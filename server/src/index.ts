@@ -54,6 +54,23 @@ if (existsSync(clientDist)) {
   );
 }
 
+// --- Error handling ---
+// Express 4 does not catch rejected promises from async handlers; routes wrap
+// themselves with `asyncRoute` so rejections land here. Without this, any Plex
+// API failure (network error, 429, 5xx) would crash the whole server process.
+app.use(
+  (
+    err: unknown,
+    _req: express.Request,
+    res: express.Response,
+    _next: express.NextFunction,
+  ) => {
+    console.error("[server] Unhandled route error:", err);
+    if (res.headersSent) return;
+    res.status(502).json({ error: "Upstream Plex request failed. Check server logs." });
+  },
+);
+
 app.listen(PORT, () => {
   console.log(`[server] Mayhem listening on http://localhost:${PORT}`);
 });

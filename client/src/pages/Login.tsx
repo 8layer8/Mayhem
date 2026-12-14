@@ -2,6 +2,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { pollPin, startPin } from "../api/auth";
+import { ApiError } from "../api/client";
 import { useUiConfig } from "../context/UiConfig";
 import {
   navigateToPlexAuth,
@@ -18,6 +19,7 @@ export function Login() {
   const queryClient = useQueryClient();
   const { appTitle } = useUiConfig();
   const [status, setStatus] = useState<"idle" | "waiting" | "error">("idle");
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const pollTimer = useRef<number>();
   const sameTab = prefersSameTabAuth();
 
@@ -46,8 +48,9 @@ export function Login() {
           /* keep polling; transient errors are expected */
         }
       }, 2000);
-    } catch {
+    } catch (err) {
       setStatus("error");
+      setErrorDetail(err instanceof ApiError && err.message ? err.message : null);
     }
   }, [queryClient]);
 
@@ -69,7 +72,9 @@ export function Login() {
           <p className="muted small">Redirecting to Plex to sign in…</p>
         )}
         {status === "error" && (
-          <p className="error">Something went wrong starting sign-in. Try again.</p>
+          <p className="error">
+            {errorDetail ?? "Something went wrong starting sign-in. Try again."}
+          </p>
         )}
         <div style={{ marginTop: "1.5rem", textAlign: "center" }}>
           <Link to="/tesla-debug" className="muted small" style={{ textDecoration: "underline" }}>

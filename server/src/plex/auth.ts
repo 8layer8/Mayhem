@@ -27,7 +27,8 @@ export async function createPin(): Promise<PlexPin> {
     headers: plexHeaders({ accept: "application/json" }),
   });
   if (!res.ok) {
-    throw new Error(`Failed to create Plex PIN (${res.status})`);
+    const detail = (await res.text().catch(() => "")).slice(0, 200);
+    throw new Error(`Failed to create Plex PIN (${res.status}) ${detail}`);
   }
   const body = (await res.json()) as PinResponse;
   return { id: body.id, code: body.code, authToken: body.authToken ?? null };

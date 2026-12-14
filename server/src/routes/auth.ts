@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { Router } from "express";
+import { asyncRoute } from "../middleware/asyncRoute.js";
 import { buildAuthUrl, checkPin, createPin, getAccount } from "../plex/auth.js";
 import { getSession } from "../session.js";
 
@@ -83,7 +84,7 @@ async function handleAuthCallback(req: Request, res: Response, pinId: number | n
  * Start the Plex sign-in flow. Returns a PIN id (stored in the session) and the
  * URL the user must visit to authorize.
  */
-authRouter.post("/pin", async (req, res) => {
+authRouter.post("/pin", asyncRoute(async (req, res) => {
   const session = await getSession(req, res);
   const pin = await createPin();
 
@@ -93,39 +94,39 @@ authRouter.post("/pin", async (req, res) => {
   await session.save();
 
   res.json({ pinId: pin.id, authUrl });
-});
+}));
 
 /** Return the in-progress PIN id stored in the server session. */
-authRouter.get("/pending-pin", async (req, res) => {
+authRouter.get("/pending-pin", asyncRoute(async (req, res) => {
   const session = await getSession(req, res);
   const pinId = session.pendingPinId;
   if (pinId == null || !Number.isFinite(pinId)) {
     return res.json({ pinId: null });
   }
   res.json({ pinId });
-});
+}));
 
 /**
  * Server-side Plex OAuth callback. Plex redirects here after authorization;
  * we exchange the PIN, set the session cookie, and redirect into the app.
  * Works in WebView / Tesla browsers where client-side storage is unreliable.
  */
-authRouter.get("/callback/:pinId", async (req, res) => {
+authRouter.get("/callback/:pinId", asyncRoute(async (req, res) => {
   const pinId = parsePinId(req.params.pinId);
   await handleAuthCallback(req, res, pinId);
-});
+}));
 
 /** Legacy callback with ?pin= query (SPA redirect fallback). */
-authRouter.get("/callback", async (req, res) => {
+authRouter.get("/callback", asyncRoute(async (req, res) => {
   const pinId = parsePinId(req.query.pin);
   await handleAuthCallback(req, res, pinId);
-});
+}));
 
 /**
  * Poll a PIN's status. Once Plex returns an auth token, store it in the session
  * and report authenticated. The client polls this until `authenticated` is true.
  */
-authRouter.get("/pin/:id", async (req, res) => {
+authRouter.get("/pin/:id", asyncRoute(async (req, res) => {
   const session = await getSession(req, res);
   const id = Number(req.params.id);
   if (!Number.isFinite(id)) {
@@ -141,10 +142,10 @@ authRouter.get("/pin/:id", async (req, res) => {
     return res.json({ authenticated: true });
   }
   res.json({ authenticated: false });
-});
+}));
 
 /** Current auth + selected-server state, used to bootstrap the SPA. */
-authRouter.get("/me", async (req, res) => {
+authRouter.get("/me", asyncRoute(async (req, res) => {
   const session = await getSession(req, res);
   if (!session.plexToken) {
     return res.json({ authenticated: false });
@@ -158,10 +159,10 @@ authRouter.get("/me", async (req, res) => {
       ? { machineId: session.server.machineId, name: session.server.name }
       : null,
   });
-});
+}));
 
-authRouter.post("/logout", async (req, res) => {
+authRouter.post("/logout", asyncRoute(async (req, res) => {
   const session = await getSession(req, res);
   session.destroy();
   res.json({ ok: true });
-});
+}));

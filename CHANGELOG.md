@@ -1,6 +1,8 @@
 ## v0.2.12 - 2026-12-14
 
-
+- Implemented rate limits, helmet
+- Patched base image
+- Rescanned with Tilvy and patched with Copa
 
 ## v0.2.11 - 2026-12-14
 

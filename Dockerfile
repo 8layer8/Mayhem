@@ -14,12 +14,15 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-# Prune to production dependencies for the runtime image.
-RUN npm prune --omit=dev
+# Reinstall production deps for the server workspace only (drops hoisted client
+# packages like react-router from the runtime node_modules tree).
+RUN rm -rf node_modules && npm ci --omit=dev --workspace=@mayhem/server
 
 # --- Runtime stage: minimal image serving the built app ---
 FROM node:22-alpine AS runtime
-RUN apk update && apk upgrade && apk add --no-cache tini
+RUN apk update && apk upgrade && apk add --no-cache tini \
+ && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx \
+        /usr/local/lib/node_modules/corepack /usr/local/bin/corepack
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080

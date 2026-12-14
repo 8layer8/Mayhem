@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { PORT } from "./config.js";
+import { apiLimiter, authLimiter, securityHeaders } from "./middleware/security.js";
 import { authRouter } from "./routes/auth.js";
 import { configRouter } from "./routes/config.js";
 import { imageRouter } from "./routes/image.js";
@@ -16,10 +17,16 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const app = express();
 app.disable("x-powered-by");
-app.set("trust proxy", true);
+// The app is always deployed behind a single reverse proxy (zoraxy/nginx).
+// Pin the hop count (rather than `true`) so express-rate-limit can trust
+// X-Forwarded-For without allowing IP spoofing.
+app.set("trust proxy", 1);
+app.use(securityHeaders);
 app.use(express.json());
 
 // --- API ---
+app.use("/api", apiLimiter);
+app.use("/api/auth", authLimiter);
 app.use("/api/config", configRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/servers", serversRouter);

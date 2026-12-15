@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { type RefObject } from "react";
 import { NavLink } from "react-router-dom";
 import { logout } from "../api/auth";
+import { avatarUrl } from "../api/client";
 
 /** Pure-CSS nav icons (classes defined in styles.css). */
 function NavIcon({ glyph }: { glyph: string }) {
@@ -56,7 +57,7 @@ export function TvNav({
             aria-label={`Switch user, ${username ?? "Account"}`}
           >
             <span className="user-avatar tv-nav-avatar">
-              {userThumb ? <img src={userThumb} alt="" /> : <span>{(username ?? "?")[0]}</span>}
+              {userThumb ? <img src={avatarUrl(userThumb)} alt="" /> : <span>{(username ?? "?")[0]}</span>}
             </span>
           </button>
           {serverName && (

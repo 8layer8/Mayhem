@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { logout } from "../api/auth";
+import { avatarUrl } from "../api/client";
 import { useUiConfig } from "../context/UiConfig";
 import { SwitchUserModal } from "./SwitchUserModal";
 
@@ -63,7 +64,7 @@ export function Sidebar({
       <div className="sidebar-footer">
         <button className="user-button" onClick={() => setSwitchOpen(true)} title="Switch user">
           <span className="user-avatar small">
-            {userThumb ? <img src={userThumb} alt="" /> : <span>{(username ?? "?")[0]}</span>}
+            {userThumb ? <img src={avatarUrl(userThumb)} alt="" /> : <span>{(username ?? "?")[0]}</span>}
           </span>
           <span className="user-button-text">
             <span className="user-button-name">{username ?? "Account"}</span>

@@ -51,6 +51,16 @@ export function artUrl(thumb: string | undefined, size = 300): string | undefine
   return `/api/image?${params.toString()}`;
 }
 
+/**
+ * Build a same-origin URL for a plex.tv avatar (account / Home users).
+ * The CSP blocks loading plex.tv images directly, so they are proxied
+ * through the backend.
+ */
+export function avatarUrl(url: string | null | undefined): string | undefined {
+  if (!url) return undefined;
+  return `/api/avatar?url=${encodeURIComponent(url)}`;
+}
+
 /** Build a same-origin audio stream URL for a track. */
 export function streamUrl(ratingKey: string, transcode = false): string {
   const base = `/api/stream/${encodeURIComponent(ratingKey)}`;

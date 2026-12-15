@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { listUsers, switchUser, type HomeUser } from "../api/users";
+import { avatarUrl } from "../api/client";
 import { usePlayer } from "../store/player";
 import { isTvBrowser } from "../util/tv";
 import { GlyphBack, GlyphBackspace, GlyphCheck, GlyphClose, GlyphLock } from "./Glyphs";
@@ -130,7 +131,7 @@ export function SwitchUserModal({
                   disabled={doSwitch.isPending}
                 >
                   <span className="user-avatar">
-                    {user.thumb ? <img src={user.thumb} alt="" /> : <span>{user.title[0]}</span>}
+                    {user.thumb ? <img src={avatarUrl(user.thumb)} alt="" /> : <span>{user.title[0]}</span>}
                   </span>
                   <span className="user-name">{user.title}</span>
                   {user.protected && <GlyphLock className="user-lock" />}

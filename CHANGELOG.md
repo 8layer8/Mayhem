@@ -1,3 +1,7 @@
+## v0.2.15 - 2026-12-15
+
+
+
 ## v0.2.14 - 2026-12-15
 
 - fix broken avatars and artist icons

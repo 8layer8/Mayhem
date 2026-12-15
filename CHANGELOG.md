@@ -1,3 +1,8 @@
+## v0.2.14 - 2026-12-15
+
+- fix broken avatars and artist icons
+- login fixes
+
 ## v0.2.13 - 2026-12-14
 
 - add rate limits and update protections, patched and scanned again
